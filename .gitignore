@@ -1,41 +1,134 @@
-# macOS
+# =============================================================================
+# .gitignore común de la cartera (criterio único de versionado), versión 1.1
+# Fuente: herramientas_dev/plantillas/gitignore_cartera.txt. Aprobado por D-32;
+# criterio en POLITICA_PROYECTO.md §3 y §6.3. Llega a los proyectos con el
+# scaffold (v7) y con plantillas/98_alinear_gitignore.R.
+#
+# Este bloque es idéntico en todos los repositorios y no se edita en el
+# proyecto. Lo propio del proyecto va al final, en el bloque local, solo con
+# reglas de las clases N1 a N5 y una línea de motivo por regla.
+#
+# Nunca se ignoran aquí (POLITICA §3): código, documentación, CLAUDE.md,
+# .claude/ del proyecto, _archivo/, 50_documentacion/andamios/,
+# 50_documentacion/estructura/, las copias de los normativos ni los scripts de
+# diagnóstico. Lo que no debe publicarse y no es N1 a N5 sale a la raíz de
+# datos; la tabla de excepciones solo declara lo que se versiona o lo que una
+# regla N1 a N5 ya ignora (POLITICA §6.3).
+# =============================================================================
+
+# ===== N1 Datos (defensa en profundidad, también en proyectos públicos) =====
+# 20_insumos/ y 40_salidas/ viven en la raíz de datos en la rama B y en el
+# repositorio, ignoradas, en la rama A (POLITICA §6.2 y §8.2); aquí quedan
+# blindadas en las dos. Lo publicable se autoriza en
+# 50_documentacion/activa/50_datos_versionados_autorizados.md (R1) y se reabre
+# con una línea `!` en el bloque local.
+20_insumos/*
+!20_insumos/publico/
+20_insumos/publico/*
+!20_insumos/publico/ejemplos/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.parquet
+*.feather
+*.arrow
+*.rds
+*.RData
+*.rda
+*.sav
+*.dta
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.pbix
+*.ndjson
+*.jsonl
+# json y geojson no se ignoran por extensión: package.json o
+# .claude/settings.json son configuración (V3). Los json de datos los detienen
+# R1 del pre-push y el inventario.
+
+# Excepción de datos sintéticos o publicados tal cual (POLITICA §6.3): va
+# después de las extensiones porque gana el último patrón que calza.
+!20_insumos/publico/ejemplos/**
+
+# ===== N2 Credenciales (R2 del pre-push) =====
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.plantilla
+.Renviron
+.dev.vars
+.netrc
+*.pem
+*.key
+*.p12
+*credentials*
+*secret*
+*token*
+*password*
+
+# ===== N3 Entorno, dependencias y herramientas =====
+.Rproj.user/
+renv/library/
+renv/staging/
+renv/sandbox/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.quarto/
+.wrangler/
+.astro/
+.vscode/
+.positron/
+.idea/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+Claude outputs/
+# Nota: *.Rproj SÍ se versiona (ancla de here::here()).
+
+# ===== N4 Temporales =====
+.Rhistory
+.RData
+.Ruserdata
 .DS_Store
+Thumbs.db
+*.bak
+*.log
+*.tmp
+~$*
+.~lock.*
 
-# Archivo local (snapshots pre-reorganización, no se versionan)
+# ===== N5 Salidas generadas reproducibles =====
+40_salidas/
+*_freeze/
+_site/
+# Renders accidentales en la raíz (los de un .qmd o .Rmd en otra carpeta van
+# al bloque local con su ruta).
+/*.html
+/*.pdf
+/*.docx
+
+# ===== Local del proyecto (solo N1 a N5; una línea de motivo por regla) =====
+# Heredadas del .gitignore anterior por 98_alinear_gitignore.R v1.1 (2026-12-08): revisar en el bloque 6 de la ordenación
 _archivo/
-
-# Config local del editor / MCP
 .claude/
-
-# Insumo de traspaso entregado (referencia local, no se versiona)
 handoff/
-
-# Memoria del proyecto: los traspasos de cierre y los logs de encargos
-# ejecutados SE VERSIONAN y, por lo tanto, se publican. Este repositorio es
-# publico por diseno: todo lo que entre queda legible en
-# github.com/tomgc/slep_monitoreo, aunque Pages sirva solo main:/docs.
-# Se redactan bajo esa condicion: sin nombres de establecimientos, RBD, RUT,
-# correos ni rutas locales.
-
-# Gobernanza: viven en la knowledge base del Project, no en el repositorio.
-POLITICA_PROYECTO.md
-SETTINGS_Y_PROMPTS_OPERACIONALES.md
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): POLITICA_PROYECTO.md (ignoraba copias mecánicas)
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
 CLAUDE.md
-
-# Andamios de sesion: instrumentos de un turno. El encargo y la maqueta
-# caducan al ejecutarse; el log del encargo es memoria y se versiona.
 50_documentacion/andamios/*
 !50_documentacion/andamios/logs/
 50_documentacion/andamios/logs/*
 !50_documentacion/andamios/logs/*.md
-
-# Escaner de estructura: su salida se regenera con un comando y la version
-# committeada quedaba desfasada respecto del arbol. Se conserva el .gitkeep
-# para que la carpeta siga existiendo al clonar.
 50_documentacion/estructura/*
 !50_documentacion/estructura/.gitkeep
-
-# Handoffs de diseno: entregables de un tercero, insumo local de trabajo.
-# Mismo criterio que handoff/: no se versionan.
 50_documentacion/handoffs/*
 !50_documentacion/handoffs/.gitkeep
